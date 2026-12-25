@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tax Planning Dashboard — Tax Saving Assistant</title>
+  <title>Tax Planning Dashboard — Income Tax Assistant</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body class="dashboard-body">
+  <div class="tricolour-bar"></div>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand">
         <span class="brand-icon">₹</span>
-        <span>Tax Saving Assistant</span>
+        <span>Income Tax <span class="brand-accent">Assistant</span></span>
+        <span class="tricolour-swoosh" aria-hidden="true"></span>
       </a>
       <div class="nav-user">
         <span id="userGreeting" class="user-pill">Loading...</span>
@@ -27,7 +29,7 @@
         <div class="card-header">
           <div>
             <h2>FY 2025-26 Income &amp; Deduction Planner</h2>
-            <p class="muted">Enter your annual figures in ₹ to compare Old vs New Tax Regimes.</p>
+            <p class="muted">Think Tax, Think Smart! Enter your annual figures in ₹ to compare Old vs New Regimes.</p>
           </div>
           <button type="button" id="fillSampleBtn" class="btn btn-outline btn-sm">Load Sample Data</button>
         </div>
@@ -165,8 +167,11 @@
 
       <div class="card chat-card">
         <div class="card-header">
-          <h3>AI Tax Advisor Chat</h3>
-          <span class="badge">Llama 3.3</span>
+          <div>
+            <h3>AI Tax Advisor Chat</h3>
+            <div class="muted" style="font-size:0.8rem;">Your personal Income Tax guide!</div>
+          </div>
+          <span class="badge badge-bot">🤖 Llama 3.3</span>
         </div>
         <div id="chatMessages" class="chat-messages"></div>
         <div class="chat-chips">

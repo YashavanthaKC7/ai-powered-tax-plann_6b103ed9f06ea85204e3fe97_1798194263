@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tax Saving Assistant — AI-Powered Tax Planning (FY 2025-26)</title>
+  <title>Income Tax Assistant — Ask • Learn • File • Comply (FY 2025-26)</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
+  <div class="tricolour-bar"></div>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand">
         <span class="brand-icon">₹</span>
-        <span>Tax Saving Assistant</span>
+        <span>Income Tax <span class="brand-accent">Assistant</span></span>
+        <span class="tricolour-swoosh" aria-hidden="true"></span>
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#regimes">FY 2025-26 Slabs</a>
         {% if authenticated %}
-          <a href="/dashboard" class="btn btn-primary btn-sm">Go to Dashboard</a>
+          <a href="/dashboard" class="btn btn-primary btn-sm">Open Dashboard</a>
         {% else %}
-          <a href="/auth" class="btn btn-outline btn-sm">Log In</a>
-          <a href="/auth?mode=register" class="btn btn-primary btn-sm">Get Started</a>
+          <a href="/auth" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="/auth?mode=register" class="btn btn-primary btn-sm">Be Tax Ready!</a>
         {% endif %}
       </nav>
     </div>
@@ -30,45 +32,39 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="badge">FY 2025-26 (AY 2026-27) Ready</span>
-          <h1>AI-Powered Indian Income Tax Planning &amp; Optimisation</h1>
+          <span class="badge">FY 2025-26 (AY 2026-27) • Your Personal Income Tax Guide</span>
+          <h1>Income Tax <span class="brand-accent">Assistant</span></h1>
+          <div class="hero-tagline">Ask &bull; Learn &bull; File &bull; Comply</div>
           <p class="hero-sub">
-            Compare the Old and New Tax Regimes accurately, uncover unused statutory deductions,
-            and get personalised tax-saving advice powered by Groq's Llama 3.3 AI.
+            Think Tax... Think Smart! Compare the Old and New Tax Regimes accurately,
+            uncover unused statutory deductions, and chat with your AI Tax Advisor powered by Groq Llama 3.3.
           </p>
           <div class="hero-actions">
             {% if authenticated %}
-              <a href="/dashboard" class="btn btn-primary">Open Tax Dashboard</a>
+              <a href="/dashboard" class="btn btn-primary">Go to Tax Dashboard</a>
             {% else %}
-              <a href="/auth?mode=register" class="btn btn-primary">Start Free Tax Plan</a>
+              <a href="/auth?mode=register" class="btn btn-primary">Get Started Free</a>
               <a href="/auth" class="btn btn-outline">Sign In</a>
             {% endif %}
           </div>
+          <div class="pill-list">
+            <div class="feature-pill"><span class="pill-icon">💬</span><span>Get Answers to Tax Queries</span></div>
+            <div class="feature-pill"><span class="pill-icon">🧮</span><span>Calculate Your Tax</span></div>
+            <div class="feature-pill"><span class="pill-icon">📄</span><span>Know Deductions &amp; Exemptions</span></div>
+            <div class="feature-pill"><span class="pill-icon">📊</span><span>Download Tax Reports</span></div>
+            <div class="feature-pill"><span class="pill-icon">🔔</span><span>FY 2025-26 Budget Rules</span></div>
+          </div>
         </div>
-        <div class="hero-card">
-          <h3>Instant Regime Comparison</h3>
-          <div class="preview-row">
-            <span>Gross Salary Income</span>
-            <strong>₹14,50,000</strong>
-          </div>
-          <div class="preview-row">
-            <span>New Regime Tax (FY 2025-26)</span>
-            <strong class="text-success">₹87,360</strong>
-          </div>
-          <div class="preview-row">
-            <span>Old Regime Tax (with 80C/80D)</span>
-            <strong>₹1,84,600</strong>
-          </div>
-          <div class="preview-highlight">
-            Recommended: <strong>New Regime</strong> — Save <strong>₹97,240</strong>
-          </div>
+
+        <div class="hero-image-card">
+          <img src="{{ url_for('static', filename='images/hero-assistant.jpg') }}" alt="Income Tax Assistant — Your personal Income Tax guide!" />
         </div>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
-        <h2 class="section-title">Everything You Need to Optimise Your Taxes</h2>
+        <h2 class="section-title">Everything You Need to Be Tax Ready</h2>
         <div class="feature-grid">
           <article class="card">
             <h3>Tax Calculation &amp; Regime Engine</h3>
@@ -113,7 +109,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Tax Saving Assistant &copy; 2025-26. Built with Flask, SQLite &amp; Groq Llama 3.3.</p>
+      <p>Income Tax Assistant &copy; 2025-26 &bull; Think Tax, Think Smart!</p>
     </div>
   </footer>
 </body>

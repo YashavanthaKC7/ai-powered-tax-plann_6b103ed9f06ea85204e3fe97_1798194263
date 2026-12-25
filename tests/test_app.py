@@ -23,7 +23,7 @@ def test_health_and_landing_page(client):
 
     landing = client.get("/")
     assert landing.status_code == 200
-    assert b"Tax Saving Assistant" in landing.data
+    assert b"Income Tax" in landing.data
 
 
 def test_auth_calculation_chat_and_report_flow(client):
