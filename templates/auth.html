@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Register — Tax Saving Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="auth-body">
+  <div class="auth-wrapper">
+    <a href="/" class="brand auth-brand">
+      <span class="brand-icon">₹</span>
+      <span>Tax Saving Assistant</span>
+    </a>
+
+    <div class="card auth-card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">Sign In</button>
+        <button type="button" class="tab-btn" id="tabRegister">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required minlength="2" placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="regAgeGroup">Taxpayer Age Category</label>
+          <select id="regAgeGroup">
+            <option value="below_60">Below 60 years</option>
+            <option value="senior_60_80">Senior Citizen (60 – 79 years)</option>
+            <option value="super_senior_80_plus">Super Senior Citizen (80+ years)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (min 6 characters)</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Create a strong password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

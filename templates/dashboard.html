@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Planning Dashboard — Tax Saving Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="dashboard-body">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">₹</span>
+        <span>Tax Saving Assistant</span>
+      </a>
+      <div class="nav-user">
+        <span id="userGreeting" class="user-pill">Loading...</span>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-grid">
+    <!-- Left Column: Input Form, Comparison Results & Optimisation -->
+    <section class="main-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>FY 2025-26 Income &amp; Deduction Planner</h2>
+            <p class="muted">Enter your annual figures in ₹ to compare Old vs New Tax Regimes.</p>
+          </div>
+          <button type="button" id="fillSampleBtn" class="btn btn-outline btn-sm">Load Sample Data</button>
+        </div>
+
+        <div id="calcAlert" class="alert hidden" role="alert"></div>
+
+        <form id="taxForm">
+          <div class="form-section-title">Taxpayer Profile</div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="age_group">Age Category</label>
+              <select id="age_group" name="age_group">
+                <option value="below_60">Below 60 years</option>
+                <option value="senior_60_80">Senior Citizen (60 – 79)</option>
+                <option value="super_senior_80_plus">Super Senior (80+)</option>
+              </select>
+            </div>
+            <div class="form-group checkbox-group">
+              <label>
+                <input type="checkbox" id="parents_senior" name="parents_senior" />
+                Parents are Senior Citizens (60+) for 80D
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section-title">Annual Income Sources (₹)</div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="salary_income">Gross Salary Income</label>
+              <input type="number" min="0" step="1000" id="salary_income" name="salary_income" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="business_income">Business / Freelance</label>
+              <input type="number" min="0" step="1000" id="business_income" name="business_income" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="rental_income">Net Rental Income</label>
+              <input type="number" min="0" step="1000" id="rental_income" name="rental_income" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="capital_gains">Capital Gains</label>
+              <input type="number" min="0" step="1000" id="capital_gains" name="capital_gains" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="other_income">Other Income (Interest/FD)</label>
+              <input type="number" min="0" step="500" id="other_income" name="other_income" value="0" />
+            </div>
+          </div>
+
+          <div class="form-section-title">Eligible Deductions &amp; Exemptions (₹)</div>
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="sec_80c">Section 80C (Max ₹1.5L)</label>
+              <input type="number" min="0" step="1000" id="sec_80c" name="sec_80c" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80ccd_1b">80CCD(1B) NPS (Max ₹50k)</label>
+              <input type="number" min="0" step="1000" id="sec_80ccd_1b" name="sec_80ccd_1b" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80ccd_2">80CCD(2) Employer NPS</label>
+              <input type="number" min="0" step="1000" id="sec_80ccd_2" name="sec_80ccd_2" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80d_self">80D Self/Family Health</label>
+              <input type="number" min="0" step="1000" id="sec_80d_self" name="sec_80d_self" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80d_parents">80D Parents Health</label>
+              <input type="number" min="0" step="1000" id="sec_80d_parents" name="sec_80d_parents" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_24b">24(b) Home Loan Interest</label>
+              <input type="number" min="0" step="1000" id="sec_24b" name="sec_24b" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80e">80E Education Loan Int.</label>
+              <input type="number" min="0" step="1000" id="sec_80e" name="sec_80e" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80g">80G Eligible Donations</label>
+              <input type="number" min="0" step="500" id="sec_80g" name="sec_80g" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="sec_80tta_ttb">80TTA/TTB Savings Int.</label>
+              <input type="number" min="0" step="500" id="sec_80tta_ttb" name="sec_80tta_ttb" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="hra_exemption">HRA Exemption u/s 10(13A)</label>
+              <input type="number" min="0" step="1000" id="hra_exemption" name="hra_exemption" value="0" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="calculateBtn" class="btn btn-primary">Calculate &amp; Optimise Tax</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results Section -->
+      <div id="resultsSection" class="hidden">
+        <div class="card recommendation-banner" id="recommendationBanner"></div>
+
+        <div class="comparison-grid">
+          <div class="card regime-card" id="oldRegimeCard"></div>
+          <div class="card regime-card" id="newRegimeCard"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Deduction Optimisation Opportunities</h3>
+            <div class="report-actions" id="reportActions"></div>
+          </div>
+          <div id="optimizationContainer"></div>
+        </div>
+
+        <div class="card">
+          <h3>Slab-by-Slab Tax Breakdown</h3>
+          <div class="comparison-grid" id="slabBreakdownContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: AI Insights, Chatbot & History -->
+    <aside class="side-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>AI Tax Insights</h3>
+          <span class="badge" id="aiSourceBadge">Ready</span>
+        </div>
+        <div id="aiInsightsContainer" class="muted">
+          Run a calculation to generate personalised FY 2025-26 tax insights.
+        </div>
+      </div>
+
+      <div class="card chat-card">
+        <div class="card-header">
+          <h3>AI Tax Advisor Chat</h3>
+          <span class="badge">Llama 3.3</span>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-chips">
+          <button type="button" class="chip-btn" data-q="Which tax regime is better for me and why?">Best regime?</button>
+          <button type="button" class="chip-btn" data-q="How can I save more tax under 80C and NPS?">Save with 80C/NPS</button>
+          <button type="button" class="chip-btn" data-q="Explain my FY 2025-26 tax slab breakdown.">Explain slabs</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Ask a tax question..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Recent Calculations</h3>
+        <div id="historyContainer" class="history-list muted">No saved calculations yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

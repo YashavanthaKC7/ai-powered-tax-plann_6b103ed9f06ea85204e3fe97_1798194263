@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Saving Assistant — AI-Powered Tax Planning (FY 2025-26)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">₹</span>
+        <span>Tax Saving Assistant</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#regimes">FY 2025-26 Slabs</a>
+        {% if authenticated %}
+          <a href="/dashboard" class="btn btn-primary btn-sm">Go to Dashboard</a>
+        {% else %}
+          <a href="/auth" class="btn btn-outline btn-sm">Log In</a>
+          <a href="/auth?mode=register" class="btn btn-primary btn-sm">Get Started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">FY 2025-26 (AY 2026-27) Ready</span>
+          <h1>AI-Powered Indian Income Tax Planning &amp; Optimisation</h1>
+          <p class="hero-sub">
+            Compare the Old and New Tax Regimes accurately, uncover unused statutory deductions,
+            and get personalised tax-saving advice powered by Groq's Llama 3.3 AI.
+          </p>
+          <div class="hero-actions">
+            {% if authenticated %}
+              <a href="/dashboard" class="btn btn-primary">Open Tax Dashboard</a>
+            {% else %}
+              <a href="/auth?mode=register" class="btn btn-primary">Start Free Tax Plan</a>
+              <a href="/auth" class="btn btn-outline">Sign In</a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Instant Regime Comparison</h3>
+          <div class="preview-row">
+            <span>Gross Salary Income</span>
+            <strong>₹14,50,000</strong>
+          </div>
+          <div class="preview-row">
+            <span>New Regime Tax (FY 2025-26)</span>
+            <strong class="text-success">₹87,360</strong>
+          </div>
+          <div class="preview-row">
+            <span>Old Regime Tax (with 80C/80D)</span>
+            <strong>₹1,84,600</strong>
+          </div>
+          <div class="preview-highlight">
+            Recommended: <strong>New Regime</strong> — Save <strong>₹97,240</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Everything You Need to Optimise Your Taxes</h2>
+        <div class="feature-grid">
+          <article class="card">
+            <h3>Tax Calculation &amp; Regime Engine</h3>
+            <p>Supports Salary, Business, Rental, Capital Gains &amp; Other Income with Budget 2025 slabs, Section 87A rebate, surcharge, and 4% cess.</p>
+          </article>
+          <article class="card">
+            <h3>Deduction Optimisation Module</h3>
+            <p>Automatically detects unused limits under Sections 80C, 80CCD(1B), 80CCD(2), 80D, 24(b), and 80TTA/TTB with exact ₹ savings impact.</p>
+          </article>
+          <article class="card">
+            <h3>Groq Llama 3.3 AI &amp; Chatbot</h3>
+            <p>Ask follow-up questions in natural language. Our AI advisor uses your live calculation context to give tailored recommendations.</p>
+          </article>
+          <article class="card">
+            <h3>Downloadable Summary Reports</h3>
+            <p>Export clean, print-ready HTML/PDF and plain-text tax summary reports with regime comparisons and optimisation action items.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="regimes" class="section section-muted">
+      <div class="container">
+        <h2 class="section-title">FY 2025-26 New Tax Regime Highlights</h2>
+        <div class="slab-summary-grid">
+          <div class="card">
+            <h4>₹75,000 Standard Deduction</h4>
+            <p>Automatically applied for salaried taxpayers under the New Tax Regime.</p>
+          </div>
+          <div class="card">
+            <h4>Zero Tax up to ₹12.75 Lakh</h4>
+            <p>Enhanced Section 87A rebate makes taxable income up to ₹12,00,000 completely tax-free.</p>
+          </div>
+          <div class="card">
+            <h4>Employer NPS u/s 80CCD(2)</h4>
+            <p>Claim up to 14% of salary contributed by your employer to NPS even in the New Regime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Tax Saving Assistant &copy; 2025-26. Built with Flask, SQLite &amp; Groq Llama 3.3.</p>
+    </div>
+  </footer>
+</body>
+</html>
