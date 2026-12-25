@@ -10,10 +10,12 @@ class Config:
     """Base configuration loaded from environment variables."""
 
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
-    DATABASE_PATH = os.getenv(
-        "DATABASE_PATH",
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "tax_assistant.db"),
+    _default_db = (
+        "/tmp/tax_assistant.db"
+        if os.getenv("VERCEL")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)), "tax_assistant.db")
     )
+    DATABASE_PATH = os.getenv("DATABASE_PATH", _default_db)
     GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
     GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
     SESSION_COOKIE_HTTPONLY = True
